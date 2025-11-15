@@ -1,6 +1,3 @@
-#pragma once
-#include "MatrixNumerical.h"
-
 template <typename T>
 MatrixNumerical<T>::MatrixNumerical() : MatrixBase<T>() {}
 
@@ -17,12 +14,23 @@ T MatrixNumerical<T>::getDeterminant() const {
         throw invalid_argument("Matrix must be square");
 
     size_t n = this->rows;
+
+    // 🔹 CAS 1×1
+    if (n == 1)
+        return this->data[0][0];
+
+    // 🔹 CAS 2×2 (ESSENTIEL !)
+    if (n == 2)
+        return this->data[0][0] * this->data[1][1]
+             - this->data[0][1] * this->data[1][0];
+
+    // 🔹 SINON : méthode de Gauss pour n ≥ 3
     MatrixNumerical<T> temp(*this);
     T det = 1;
 
     for (size_t i = 0; i < n; i++) {
 
-        if (temp.data[i][i] == 0) 
+        if (temp.data[i][i] == 0)
             return 0;
 
         det *= temp.data[i][i];
@@ -34,6 +42,7 @@ T MatrixNumerical<T>::getDeterminant() const {
             }
         }
     }
+
     return det;
 }
 

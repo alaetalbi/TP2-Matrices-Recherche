@@ -1,11 +1,9 @@
-#include "MatrixBase.h"
-
 template <typename T>
-MatrixBase<T>::MatrixBase() : rows(0), cols(0) {}
+MatrixBase<T>::MatrixBase() : rows(0), cols(0), data() {}
 
 template <typename T>
 MatrixBase<T>::MatrixBase(size_t r, size_t c)
-    : rows(r), cols(c), data(r, vector<T>(c)) {}
+    : rows(r), cols(c), data(r, vector<T>(c, 0)) {}
 
 template <typename T>
 void MatrixBase<T>::addElement(size_t r, size_t c, const T& value) {
